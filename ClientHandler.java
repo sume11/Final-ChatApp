@@ -12,7 +12,7 @@ public class ClientHandler implements Runnable {
         this.clientHandlers = clientHandlers;
         try {
             reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-            writer = new PrintWriter(socket.getOutputStream(), true); // autoflush
+            writer = new PrintWriter(socket.getOutputStream(), true); 
         } catch (IOException e) {
             System.out.println("Failed to create I/O streams: " + e.getMessage());
             closeEverything();
