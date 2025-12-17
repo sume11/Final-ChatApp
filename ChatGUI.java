@@ -3,7 +3,6 @@ import java.io.*;
 import java.net.*;
 import javax.swing.*;
 import javax.swing.text.*;
-
 public class ChatGUI extends JFrame {
     private JTextPane chatArea;
     private JTextField messageTextField;
@@ -12,7 +11,6 @@ public class ChatGUI extends JFrame {
     private BufferedReader in;
     private Socket socket;
     private String username;
-
     public ChatGUI() {
         username = JOptionPane.showInputDialog(this, "Enter your name:");
         if (username == null || username.trim().isEmpty()) {
@@ -22,7 +20,6 @@ public class ChatGUI extends JFrame {
         chatArea.setEditable(false);
         chatArea.setBackground(new Color(30, 30, 30));
         chatArea.setFont(new Font("Arial", Font.PLAIN, 16));
-
         JScrollPane scrollPane = new JScrollPane(chatArea);
         scrollPane.getViewport().setBackground(new Color(30, 30, 30));
         messageTextField = new JTextField();
@@ -41,15 +38,12 @@ public class ChatGUI extends JFrame {
         panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         messageTextField.setPreferredSize(new Dimension(0, 40));
        sendButton.setPreferredSize(new Dimension(90, 40));
-
         panel.add(messageTextField, BorderLayout.CENTER);
         panel.add(sendButton, BorderLayout.EAST);
-
         getContentPane().setLayout(new BorderLayout());
         getContentPane().add(scrollPane, BorderLayout.CENTER);
         getContentPane().add(panel, BorderLayout.SOUTH);
         getContentPane().setBackground(new Color(45, 45, 45));
-
         setTitle("My ChatApp - " + username);
         pack();
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -59,7 +53,6 @@ public class ChatGUI extends JFrame {
             socket = new Socket("localhost", 1234);
             out = new PrintWriter(socket.getOutputStream(), true);
             in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-
             new Thread(() -> {
                 String message;
                 try {
@@ -74,11 +67,9 @@ public class ChatGUI extends JFrame {
             JOptionPane.showMessageDialog(this, "Unable to connect to server");
             System.exit(0);
         }
-
         sendButton.addActionListener(e -> sendMessage());
         messageTextField.addActionListener(e -> sendMessage());
     }
-
     private void sendMessage() {
         String message = messageTextField.getText().trim();
         if (!message.isEmpty()) {
@@ -86,17 +77,14 @@ public class ChatGUI extends JFrame {
             messageTextField.setText("");
         }
     }
-
     private void appendMessage(String message) {
         StyledDocument doc = chatArea.getStyledDocument();
         Style style = chatArea.addStyle("Style", null);
-
         if (message.startsWith(username + ":")) {
             StyleConstants.setForeground(style, new Color(0, 200, 255));
         } else {
             StyleConstants.setForeground(style, new Color(180, 180, 180)); 
         }
-
         try {
             doc.insertString(doc.getLength(), message + "\n", style);
             chatArea.setCaretPosition(doc.getLength());
@@ -104,7 +92,6 @@ public class ChatGUI extends JFrame {
             e.printStackTrace();
         }
     }
-
     public static void main(String[] args) {
         SwingUtilities.invokeLater(ChatGUI::new);
     }
