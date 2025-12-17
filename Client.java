@@ -21,7 +21,6 @@ public class Client {
         try { if (reader != null) reader.close(); } catch (IOException ignored) {}
         if (writer != null) writer.close();
         try { if (socket != null && !socket.isClosed()) socket.close(); } catch (IOException ignored) {}
-
         reader = null;
         writer = null;
         socket = null;
